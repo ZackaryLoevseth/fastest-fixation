@@ -1,6 +1,6 @@
 # Graphs that beat the complete graph: programs and Lean proofs
 
-Programs, recorded output and formal proofs for the paper "Graphs that beat the complete graph: fixation times of the Birth-death Moran process" by Zackary Loevseth (December 2026). The paper will be linked here as soon as it is public on Hexagon. The numbers of theorems below are the paper's.
+Programs, recorded output and formal proofs for the paper "Graphs that beat the complete graph: fixation times of the Birth-death Moran process" by Zackary Loevseth (December 2026). The paper is on Hexagon: [hexagon:2612.13087](https://hexagonmath.org/abs/2612.13087). The numbers of theorems below are the paper's.
 
 In the Birth-death Moran process on a connected graph with N vertices, one mutant of fitness r starts at a random vertex, and its lineage takes over the graph or dies out. Is the complete graph K_N the graph on which this takes the fewest steps on average? For large N the answer is no: for the mean time given fixation at r = 1 and at every fixed r > 1, and for the mean absorption time at every r ≥ 1.
 
