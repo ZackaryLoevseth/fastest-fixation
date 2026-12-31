@@ -1,0 +1,906 @@
+def Fixation.fitness.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.BD.3520516865._hygCtx._hyg.6 : DecidableEq V],
+  Real → Finset V → V → ENNReal :=
+  fun {V : Type u_1} [inst._@.Fixation.BD.3520516865._hygCtx._hyg.6 : DecidableEq V] (r : Real) (X : Finset V)
+    (u : V) =>
+  ite (Membership.mem X u) (ENNReal.ofReal r) (OfNat.ofNat 1)
+
+def Fixation.replace.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.BD.3749943694._hygCtx._hyg.6 : DecidableEq V],
+  Finset V → V → V → Finset V :=
+  fun {V : Type u_1} [inst._@.Fixation.BD.3749943694._hygCtx._hyg.6 : DecidableEq V] (X : Finset V) (u v : V) =>
+  ite (Membership.mem X u) (Insert.insert v X) (Finset.erase X v)
+
+def Fixation.bdStep.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.BD.3725129992._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.BD.3725129992._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.BD.3725129992._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → Finset V → MeasureTheory.Measure (Finset V) :=
+  fun {V : Type u_1} [inst._@.Fixation.BD.3725129992._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.BD.3725129992._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.BD.3725129992._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] (r : Real) (X : Finset V) =>
+  Finset.sum Finset.univ
+    (fun (u : V) =>
+    Finset.sum (SimpleGraph.neighborFinset G u)
+      (fun (v : V) =>
+      HSMul.hSMul
+        (HMul.hMul (HDiv.hDiv (Fixation.fitness r X u) (Finset.sum Finset.univ (fun (w : V) => Fixation.fitness r X w)))
+          (Inv.inv (Nat.cast (SimpleGraph.degree G u)))) (MeasureTheory.Measure.dirac (Fixation.replace X u v))))
+
+def Fixation.fixationTime.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.BD.2094526463._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.BD.2094526463._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.BD.2094526463._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → MeasureTheory.Measure (Finset V) → ENNReal :=
+  fun {V : Type u_1} [inst._@.Fixation.BD.2094526463._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.BD.2094526463._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.BD.2094526463._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] (r : Real)
+    (μ₀ : MeasureTheory.Measure (Finset V)) =>
+  MeasureTheory.lintegral
+    (ProbabilityTheory.cond (Fixation.chain (Fixation.bdStep G r) μ₀) (Fixation.reach Finset.univ))
+    (fun («ω» : Nat → Finset V) =>
+    Fixation.hitTime (Insert.insert EmptyCollection.emptyCollection (Singleton.singleton Finset.univ)) «ω»)
+
+def Fixation.absorptionTime.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.BD.2094526463._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.BD.2094526463._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.BD.2094526463._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → MeasureTheory.Measure (Finset V) → ENNReal :=
+  fun {V : Type u_1} [inst._@.Fixation.Compare.155199646._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Compare.155199646._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.Compare.155199646._hygCtx._hyg.16 : DecidableRel (SimpleGraph.Adj G)] (r : Real)
+    (μ₀ : MeasureTheory.Measure (Finset V)) =>
+  MeasureTheory.lintegral (Fixation.chain (Fixation.bdStep G r) μ₀)
+    (fun («ω» : Nat → Finset V) =>
+    Fixation.hitTime (Insert.insert EmptyCollection.emptyCollection (Singleton.singleton Finset.univ)) «ω»)
+
+def Fixation.uniformStart.{u_2} (V : Type u_2) :
+  forall [inst._@.Fixation.BD.1167588355._hygCtx._hyg.10 : Fintype V]
+    [inst._@.Fixation.BD.1167588355._hygCtx._hyg.13 : DecidableEq V],
+  MeasureTheory.Measure (Finset V) :=
+  fun [inst._@.Fixation.BD.1167588355._hygCtx._hyg.10 : Fintype V]
+    [inst._@.Fixation.BD.1167588355._hygCtx._hyg.13 : DecidableEq V] =>
+  Finset.sum Finset.univ
+    (fun (v : V) =>
+    HSMul.hSMul (Inv.inv (Nat.cast (Fintype.card V))) (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+
+def Fixation.toKernel.{u_1} :
+  forall {S : Type u_1} [inst._@.Fixation.Chain.2949636229._hygCtx._hyg.3 : MeasurableSpace S]
+    [inst._@.Fixation.Chain.2949636229._hygCtx._hyg.6 : DiscreteMeasurableSpace S]
+    [inst._@.Fixation.Chain.2949636229._hygCtx._hyg.9 : Countable S],
+  (S → MeasureTheory.Measure S) → ProbabilityTheory.Kernel S S :=
+  fun {S : Type u_1} [inst._@.Fixation.Chain.2949636229._hygCtx._hyg.3 : MeasurableSpace S]
+    [inst._@.Fixation.Chain.2949636229._hygCtx._hyg.6 : DiscreteMeasurableSpace S]
+    [inst._@.Fixation.Chain.2949636229._hygCtx._hyg.9 : Countable S] (κ : S → MeasureTheory.Measure S) =>
+  ProbabilityTheory.Kernel.ofFunOfCountable
+    (fun (s : S) => ite (MeasureTheory.IsProbabilityMeasure (κ s)) (κ s) (MeasureTheory.Measure.dirac s))
+
+def Fixation.chain.{u_1} :
+  forall {S : Type u_1} [inst._@.Fixation.Chain.1156864208._hygCtx._hyg.3 : MeasurableSpace S]
+    [inst._@.Fixation.Chain.1156864208._hygCtx._hyg.6 : DiscreteMeasurableSpace S]
+    [inst._@.Fixation.Chain.1156864208._hygCtx._hyg.9 : Countable S],
+  (S → MeasureTheory.Measure S) → MeasureTheory.Measure S → MeasureTheory.Measure (Nat → S) :=
+  fun {S : Type u_1} [inst._@.Fixation.Chain.1156864208._hygCtx._hyg.3 : MeasurableSpace S]
+    [inst._@.Fixation.Chain.1156864208._hygCtx._hyg.6 : DiscreteMeasurableSpace S]
+    [inst._@.Fixation.Chain.1156864208._hygCtx._hyg.9 : Countable S] (κ : S → MeasureTheory.Measure S)
+    (μ₀ : MeasureTheory.Measure S) =>
+  ProbabilityTheory.Kernel.trajMeasure μ₀
+    (fun (n : Nat) =>
+    ProbabilityTheory.Kernel.comap (Fixation.toKernel κ)
+      (fun (h : Subtype (fun (x : Nat) => Membership.mem (Finset.Iic n) x) → S) => h (Subtype.mk n _)) _)
+
+def Fixation.hitTime.{u_1} :
+  forall {S : Type u_1}, Set S → (Nat → S) → ENNReal :=
+  fun {S : Type u_1} (A : Set S) («ω» : Nat → S) =>
+  iInf
+    (fun (t : Nat) =>
+    iInf (fun (x._@.Fixation.Chain.3767045247._hygCtx._hyg.50 : Membership.mem A («ω» t)) => Nat.cast t))
+
+def Fixation.reach.{u_1} :
+  forall {S : Type u_1}, S → Set (Nat → S) :=
+  fun {S : Type u_1} (a : S) => Set.ofPred (fun («ω» : Nat → S) => Exists (fun (t : Nat) => Eq («ω» t) a))
+
+def Fixation.blk :
+  forall {n : Nat}, Fin n → Nat :=
+  fun {N : Nat} (x : Fin N) => Nat.log (OfNat.ofNat 2) (HAdd.hAdd (Fin.val x) (OfNat.ofNat 1))
+
+def Fixation.H (N : Nat) : SimpleGraph (Fin N) :=
+  SimpleGraph.mk
+    (fun (x y : Fin N) =>
+    And (Ne x y)
+      (And (LE.le (Fixation.blk x) (HAdd.hAdd (Fixation.blk y) (OfNat.ofNat 1)))
+        (LE.le (Fixation.blk y) (HAdd.hAdd (Fixation.blk x) (OfNat.ofNat 1))))) _ _
+
+def Fixation.CompleteGraphFastest :
+  Prop :=
+  forall (N : Nat) (r : Real),
+  LE.le (OfNat.ofNat 2) N → LT.lt (OfNat.ofNat 1) r → (forall (G : SimpleGraph (Fin N))
+    [inst._@.Fixation.Main.523155825._hygCtx._hyg.33 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (Fixation.fixationTime Top.top r (Fixation.uniformStart (Fin N)))
+    (Fixation.fixationTime G r (Fixation.uniformStart (Fin N))))
+
+def Fixation.G59.layer (v : Fin (OfNat.ofNat 59)) : Fin (OfNat.ofNat 5) :=
+  ite (LT.lt (Fin.val v) (OfNat.ofNat 1)) (OfNat.ofNat 0)
+    (ite (LT.lt (Fin.val v) (OfNat.ofNat 5)) (OfNat.ofNat 1)
+      (ite (LT.lt (Fin.val v) (OfNat.ofNat 12)) (OfNat.ofNat 2)
+        (ite (LT.lt (Fin.val v) (OfNat.ofNat 27)) (OfNat.ofNat 3) (OfNat.ofNat 4))))
+
+def Fixation.G59.joined (i j : Fin (OfNat.ofNat 5)) : Bool :=
+  Bool.or
+    (Bool.or (BEq.beq (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)) (Fin.val j))
+      (BEq.beq (HAdd.hAdd (Fin.val j) (OfNat.ofNat 1)) (Fin.val i)))
+    (Bool.and (BEq.beq (Fin.val i) (OfNat.ofNat 4)) (BEq.beq (Fin.val j) (OfNat.ofNat 4)))
+
+def Fixation.G59 :
+  SimpleGraph (Fin (OfNat.ofNat 59)) :=
+  SimpleGraph.mk
+    (fun (u v : Fin (OfNat.ofNat 59)) =>
+    And (Ne u v) (Eq (Fixation.G59.joined (Fixation.G59.layer u) (Fixation.G59.layer v)) Bool.true)) _ _
+
+theorem Fixation.theorem_one :
+  Exists
+    (fun (C : Real) =>
+    forall (N : Nat),
+    LE.le (OfNat.ofNat 3) N → And
+      (LE.le (Fixation.fixationTime (Fixation.H N) (OfNat.ofNat 1) (Fixation.uniformStart (Fin N)))
+        (ENNReal.ofReal (HMul.hMul (HMul.hMul C (Nat.cast N)) (HPow.hPow (Real.log (Nat.cast N)) (OfNat.ofNat 5)))))
+      (forall (v : Fin N),
+      LE.le (Fixation.fixationTime (Fixation.H N) (OfNat.ofNat 1) (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+        (ENNReal.ofReal (HMul.hMul (HMul.hMul C (Nat.cast N)) (HPow.hPow (Real.log (Nat.cast N)) (OfNat.ofNat 5)))))) :=
+  _
+
+theorem Fixation.theorem_one_complete :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 2) N → And
+    (Eq (Fixation.fixationTime Top.top (OfNat.ofNat 1) (Fixation.uniformStart (Fin N)))
+      (ENNReal.ofReal (HPow.hPow (HSub.hSub (Nat.cast N) (OfNat.ofNat 1)) (OfNat.ofNat 2))))
+    (forall (v : Fin N),
+    Eq (Fixation.fixationTime Top.top (OfNat.ofNat 1) (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+      (ENNReal.ofReal (HPow.hPow (HSub.hSub (Nat.cast N) (OfNat.ofNat 1)) (OfNat.ofNat 2)))) :=
+  _
+
+theorem Fixation.H_uniform_le_log :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 12) N → LE.le
+    (Fixation.fixationTime (Fixation.H N) (OfNat.ofNat 1) (Fixation.uniformStart (Fin N)))
+    (ENNReal.ofReal
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 4800) (Nat.cast N)) (HPow.hPow (Real.log (Nat.cast N)) (OfNat.ofNat 5)))) :=
+  _
+
+theorem Fixation.H_single_le_log :
+  forall {N : Nat},
+  LE.le (OfNat.ofNat 12) N → (forall (v : Fin N),
+  LE.le (Fixation.fixationTime (Fixation.H N) (OfNat.ofNat 1) (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+    (ENNReal.ofReal
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 9600) (Nat.cast N)) (HPow.hPow (Real.log (Nat.cast N)) (OfNat.ofNat 5))))) :=
+  _
+
+theorem Fixation.ratio_tendsto_zero :
+  Filter.Tendsto
+    (fun (N : Nat) =>
+    HDiv.hDiv (Fixation.fixationTime (Fixation.H N) (OfNat.ofNat 1) (Fixation.uniformStart (Fin N)))
+      (Fixation.fixationTime Top.top (OfNat.ofNat 1) (Fixation.uniformStart (Fin N)))) Filter.atTop
+    (nhds (OfNat.ofNat 0)) :=
+  _
+
+theorem Fixation.complete_graph_not_fastest_neutral :
+  forall {N : Nat},
+  LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 35)) N → And (SimpleGraph.Connected (Fixation.H N))
+    (LT.lt (Fixation.fixationTime (Fixation.H N) (OfNat.ofNat 1) (Fixation.uniformStart (Fin N)))
+      (Fixation.fixationTime Top.top (OfNat.ofNat 1) (Fixation.uniformStart (Fin N)))) :=
+  _
+
+theorem Fixation.complete_graph_not_fastest :
+  forall {N : Nat},
+  LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 35)) N → And (SimpleGraph.Connected (Fixation.H N))
+    (Exists
+      (fun (r₀ : Real) =>
+      And (GT.gt r₀ (OfNat.ofNat 1))
+        (forall (r : Real),
+        Membership.mem (Set.Ico (OfNat.ofNat 1) r₀) r → LT.lt
+          (Fixation.fixationTime (Fixation.H N) r (Fixation.uniformStart (Fin N)))
+          (Fixation.fixationTime Top.top r (Fixation.uniformStart (Fin N)))))) :=
+  _
+
+theorem Fixation.complete_graph_not_fastest_every_start :
+  forall {N : Nat},
+  LE.le (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 36)) N → And (SimpleGraph.Connected (Fixation.H N))
+    (Exists
+      (fun (r₀ : Real) =>
+      And (GT.gt r₀ (OfNat.ofNat 1))
+        (forall (r : Real),
+        Membership.mem (Set.Ico (OfNat.ofNat 1) r₀) r → (forall (v w : Fin N),
+        LT.lt (Fixation.fixationTime (Fixation.H N) r (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+          (Fixation.fixationTime Top.top r (MeasureTheory.Measure.dirac (Singleton.singleton w))))))) :=
+  _
+
+theorem Fixation.not_completeGraphFastest : Not Fixation.CompleteGraphFastest := _
+
+theorem Fixation.fixation_probability.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Finite.2046029879._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Finite.2046029879._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Finite.2046029879._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)]
+    [inst._@.Fixation.Finite.2046029879._hygCtx._hyg.14 : Nonempty V],
+  (forall (u : V), LT.lt (OfNat.ofNat 0) (SimpleGraph.degree G u)) → Filter.Tendsto
+      (fun (t : Nat) => Fixation.unmerged (Fixation.evP G) Fixation.move t Finset.univ) Filter.atTop
+      (nhds (OfNat.ofNat 0)) →
+  (forall (v : V),
+  Eq
+    (DFunLike.coe
+      (Fixation.chain (Fixation.bdStep G (OfNat.ofNat 1)) (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+      (Fixation.reach Finset.univ)) (ENNReal.ofReal (Fixation.stat G v))) :=
+  _
+
+theorem Fixation.fixationTime_lt_top.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Finite.1457070929._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Finite.1457070929._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Finite.1457070929._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (μ₀ : MeasureTheory.Measure (Finset V))
+    [inst._@.Fixation.Finite.1457070929._hygCtx._hyg.34 : MeasureTheory.IsProbabilityMeasure μ₀],
+  LT.lt (Fixation.fixationTime G r μ₀) Top.top)) :=
+  _
+
+theorem Fixation.fixationTime_le.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Compare.774097212._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Compare.774097212._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Compare.774097212._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (μ₀ : MeasureTheory.Measure (Finset V))
+    [inst._@.Fixation.Compare.774097212._hygCtx._hyg.34 : MeasureTheory.IsProbabilityMeasure μ₀]
+    {hlo hhi f : Finset V → Real},
+  LE.le (hlo EmptyCollection.emptyCollection) (OfNat.ofNat 0) → LE.le (hlo Finset.univ) (OfNat.ofNat 1) →
+  (forall (X : Finset V),
+    Ne X EmptyCollection.emptyCollection → Ne X Finset.univ → LE.le (hlo X) (Fixation.bdOp G r hlo X)) →
+  (forall (X : Finset V), LE.le (OfNat.ofNat 0) (hhi X)) → LE.le (OfNat.ofNat 1) (hhi Finset.univ) → (forall (X :
+        Finset V),
+    Ne X EmptyCollection.emptyCollection → Ne X Finset.univ → LE.le (Fixation.bdOp G r hhi X) (hhi X)) →
+  (forall (X : Finset V), LE.le (OfNat.ofNat 0) (f X)) → (forall (X : Finset V),
+    Ne X EmptyCollection.emptyCollection → Ne X Finset.univ → LE.le (HAdd.hAdd (Fixation.bdOp G r f X) (hhi X))
+      (f X)) →
+  LT.lt (OfNat.ofNat 0) (Fixation.mean μ₀ hlo) → LE.le (Fixation.fixationTime G r μ₀)
+    (ENNReal.ofReal (HDiv.hDiv (Fixation.mean μ₀ f) (Fixation.mean μ₀ hlo))))) :=
+  _
+
+theorem Fixation.le_fixationTime.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Compare.4223943289._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Compare.4223943289._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Compare.4223943289._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (μ₀ : MeasureTheory.Measure (Finset V))
+    [inst._@.Fixation.Compare.4223943289._hygCtx._hyg.34 : MeasureTheory.IsProbabilityMeasure μ₀]
+    {hlo hhi f : Finset V → Real},
+  LE.le (hlo EmptyCollection.emptyCollection) (OfNat.ofNat 0) → LE.le (hlo Finset.univ) (OfNat.ofNat 1) →
+  (forall (X : Finset V),
+    Ne X EmptyCollection.emptyCollection → Ne X Finset.univ → LE.le (hlo X) (Fixation.bdOp G r hlo X)) →
+  (forall (X : Finset V), LE.le (OfNat.ofNat 0) (hhi X)) → LE.le (OfNat.ofNat 1) (hhi Finset.univ) → (forall (X :
+        Finset V),
+    Ne X EmptyCollection.emptyCollection → Ne X Finset.univ → LE.le (Fixation.bdOp G r hhi X) (hhi X)) →
+  LE.le (f EmptyCollection.emptyCollection) (OfNat.ofNat 0) → LE.le (f Finset.univ) (OfNat.ofNat 0) → (forall (X :
+        Finset V),
+    Ne X EmptyCollection.emptyCollection → Ne X Finset.univ → LE.le (f X)
+      (HAdd.hAdd (Fixation.bdOp G r f X) (hlo X))) →
+  LT.lt (OfNat.ofNat 0) (Fixation.mean μ₀ (Fixation.fix G r)) → LE.le (OfNat.ofNat 0) (Fixation.mean μ₀ f) →
+  LE.le (ENNReal.ofReal (HDiv.hDiv (Fixation.mean μ₀ f) (Fixation.mean μ₀ hhi)))
+    (Fixation.fixationTime G r μ₀))) :=
+  _
+
+theorem Fixation.absorptionTime_le.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Compare.1423593544._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Compare.1423593544._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Compare.1423593544._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (μ₀ : MeasureTheory.Measure (Finset V))
+    [inst._@.Fixation.Compare.1423593544._hygCtx._hyg.34 : MeasureTheory.IsProbabilityMeasure μ₀]
+    {f : Finset V → Real},
+  (forall (X : Finset V), LE.le (OfNat.ofNat 0) (f X)) → (forall (X : Finset V),
+    Ne X EmptyCollection.emptyCollection → Ne X Finset.univ → LE.le
+      (HAdd.hAdd (Fixation.bdOp G r f X) (OfNat.ofNat 1)) (f X)) →
+  LE.le (Fixation.absorptionTime G r μ₀) (ENNReal.ofReal (Fixation.mean μ₀ f)))) :=
+  _
+
+theorem Fixation.le_absorptionTime.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Compare.3318558848._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Compare.3318558848._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Compare.3318558848._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (μ₀ : MeasureTheory.Measure (Finset V))
+    [inst._@.Fixation.Compare.3318558848._hygCtx._hyg.34 : MeasureTheory.IsProbabilityMeasure μ₀]
+    {f : Finset V → Real},
+  LE.le (f EmptyCollection.emptyCollection) (OfNat.ofNat 0) → LE.le (f Finset.univ) (OfNat.ofNat 0) → (forall (X :
+        Finset V),
+    Ne X EmptyCollection.emptyCollection → Ne X Finset.univ → LE.le (f X)
+      (HAdd.hAdd (Fixation.bdOp G r f X) (OfNat.ofNat 1))) →
+  LE.le (ENNReal.ofReal (Fixation.mean μ₀ f)) (Fixation.absorptionTime G r μ₀))) :=
+  _
+
+theorem Fixation.Classes.sub_bdOp.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Layers.1313096415._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Layers.1313096415._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Layers.1313096415._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {c : Nat}
+    {ℓ : V → Fin c} [inst._@.Fixation.Layers.1313096415._hygCtx._hyg.21 : Nonempty V] {A : Fin c → Fin c → Bool}
+    {n : Fin c → Nat} {d : Fin c → Nat},
+  Fixation.Classes G ℓ A n d → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (F : (Fin c → Nat) → Real) (X : Finset V),
+  Eq
+    (HMul.hMul
+      (HAdd.hAdd (Nat.cast (Fintype.card V)) (HMul.hMul (HSub.hSub r (OfNat.ofNat 1)) (Nat.cast (Finset.card X))))
+      (HSub.hSub (F (Fixation.cnt ℓ X)) (Fixation.bdOp G r (fun (Y : Finset V) => F (Fixation.cnt ℓ Y)) X)))
+    (HAdd.hAdd
+      (Finset.sum Finset.univ
+        (fun (j : Fin c) =>
+        HMul.hMul (HSub.hSub (Nat.cast (n j)) (Nat.cast (Fixation.cnt ℓ X j)))
+          (HMul.hMul
+            (HMul.hMul r
+              (Finset.sum Finset.univ
+                (fun (i : Fin c) =>
+                ite (Eq (A j i) Bool.true) (HDiv.hDiv (Nat.cast (Fixation.cnt ℓ X i)) (Nat.cast (d i)))
+                  (OfNat.ofNat 0)))) (HSub.hSub (F (Fixation.cnt ℓ X)) (F (Fixation.inc (Fixation.cnt ℓ X) j))))))
+      (Finset.sum Finset.univ
+        (fun (j : Fin c) =>
+        HMul.hMul (Nat.cast (Fixation.cnt ℓ X j))
+          (HMul.hMul
+            (Finset.sum Finset.univ
+              (fun (i : Fin c) =>
+              ite (Eq (A j i) Bool.true)
+                (HDiv.hDiv (HSub.hSub (Nat.cast (n i)) (Nat.cast (Fixation.cnt ℓ X i))) (Nat.cast (d i)))
+                (OfNat.ofNat 0)))
+            (HSub.hSub (F (Fixation.cnt ℓ X)) (F (Fixation.dec (Fixation.cnt ℓ X) j))))))))) :=
+  _
+
+theorem Fixation.fifty_nine :
+  forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → LE.le r (OfScientific.ofScientific 101 Bool.true 2) → And
+    (SimpleGraph.Connected Fixation.G59)
+    (And
+      (LT.lt (Fixation.fixationTime Fixation.G59 r (Fixation.uniformStart (Fin (OfNat.ofNat 59))))
+        (Fixation.fixationTime Top.top r (Fixation.uniformStart (Fin (OfNat.ofNat 59)))))
+      (And
+        (LT.lt
+          (HDiv.hDiv
+            (Finset.sum Finset.univ
+              (fun (v : Fin (OfNat.ofNat 59)) =>
+              Fixation.fixationTime Fixation.G59 r (MeasureTheory.Measure.dirac (Singleton.singleton v))))
+            (OfNat.ofNat 59))
+          (HDiv.hDiv
+            (Finset.sum Finset.univ
+              (fun (v : Fin (OfNat.ofNat 59)) =>
+              Fixation.fixationTime Top.top r (MeasureTheory.Measure.dirac (Singleton.singleton v)))) (OfNat.ofNat 59)))
+        (LT.lt (Fixation.absorptionTime Fixation.G59 r (Fixation.uniformStart (Fin (OfNat.ofNat 59))))
+          (Fixation.absorptionTime Top.top r (Fixation.uniformStart (Fin (OfNat.ofNat 59))))))) :=
+  _
+
+theorem Fixation.exists_linear (r₀ : Real) :
+  Exists
+    (fun (C : Real) =>
+    And (LE.le (OfNat.ofNat 0) C)
+      (forall (N : Nat),
+      LE.le (OfNat.ofNat 2) N → Exists
+        (fun (G : SimpleGraph (Fin N)) =>
+        Exists
+          (fun (x._@.Fixation.OrderN.3444601134._hygCtx._hyg.53 : DecidableRel (SimpleGraph.Adj G)) =>
+          And (SimpleGraph.Connected G)
+            (forall (r : Real),
+            LE.le (OfNat.ofNat 1) r → LE.le r r₀ → LE.le
+              (Fixation.absorptionTime G r (Fixation.uniformStart (Fin N)))
+              (ENNReal.ofReal (HMul.hMul C (Nat.cast N)))))))) :=
+  _
+
+theorem Fixation.le_absorption.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.OrderN.46331065._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.OrderN.46331065._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.OrderN.46331065._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → LE.le
+    (ENNReal.ofReal (HDiv.hDiv (Nat.cast (Fintype.card V)) (HAdd.hAdd r (OfNat.ofNat 1))))
+    (Fixation.absorptionTime G r (Fixation.uniformStart V))) :=
+  _
+
+theorem Fixation.le_absorption_complete.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.OrderN.961728724._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.OrderN.961728724._hygCtx._hyg.6 : DecidableEq V],
+  LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → LE.le
+    (ENNReal.ofReal
+      (HMul.hMul (HDiv.hDiv (HSub.hSub (Nat.cast (Fintype.card V)) (OfNat.ofNat 1)) (HMul.hMul (OfNat.ofNat 2) r))
+        (Real.log (HDiv.hDiv (Nat.cast (Fintype.card V)) (OfNat.ofNat 2)))))
+    (Fixation.absorptionTime Top.top r (Fixation.uniformStart V))) :=
+  _
+
+theorem Fixation.absorptionTime_complete.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.OrderN.3464834008._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.OrderN.3464834008._hygCtx._hyg.6 : DecidableEq V],
+  LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → Eq (Fixation.absorptionTime Top.top r (Fixation.uniformStart V))
+    (ENNReal.ofReal (Fixation.Complete.start r (Fintype.card V)))) :=
+  _
+
+theorem Fixation.complete_not_fastest (r₀ : Real) :
+  Exists
+    (fun (N₀ : Nat) =>
+    forall (N : Nat),
+    LE.le N₀ N → Exists
+      (fun (G : SimpleGraph (Fin N)) =>
+      Exists
+        (fun (x._@.Fixation.OrderN.192400492._hygCtx._hyg.45 : DecidableRel (SimpleGraph.Adj G)) =>
+        And (SimpleGraph.Connected G)
+          (forall (r : Real),
+          LE.le (OfNat.ofNat 1) r → LE.le r r₀ → LT.lt
+            (Fixation.absorptionTime G r (Fixation.uniformStart (Fin N)))
+            (Fixation.absorptionTime Top.top r (Fixation.uniformStart (Fin N))))))) :=
+  _
+
+theorem Fixation.complete_not_fastest_factor (r₀ K : Real) :
+  Exists
+    (fun (N₀ : Nat) =>
+    forall (N : Nat),
+    LE.le N₀ N → Exists
+      (fun (G : SimpleGraph (Fin N)) =>
+      Exists
+        (fun (x._@.Fixation.OrderN.2243923834._hygCtx._hyg.48 : DecidableRel (SimpleGraph.Adj G)) =>
+        And (SimpleGraph.Connected G)
+          (forall (r : Real),
+          LE.le (OfNat.ofNat 1) r → LE.le r r₀ → LT.lt
+            (HMul.hMul (ENNReal.ofReal K) (Fixation.absorptionTime G r (Fixation.uniformStart (Fin N))))
+            (Fixation.absorptionTime Top.top r (Fixation.uniformStart (Fin N))))))) :=
+  _
+
+inductive Fixation.Root.{u_1} {V : Type u_1} [inst._@.Fixation.Root.2815445607._hygCtx._hyg.15 : Fintype V]
+  [inst._@.Fixation.Root.2815445607._hygCtx._hyg.18 : DecidableEq V] (G : SimpleGraph V)
+  [inst._@.Fixation.Root.2815445607._hygCtx._hyg.23 : DecidableRel (SimpleGraph.Adj G)] :
+  Real → Finset V → (V → Real) → Real → Real → Real → Prop
+
+theorem Fixation.Root.absorptionTime_le.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Root.1423593544._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Root.1423593544._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Root.1423593544._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {r₀ : Real} {R : Finset V}
+    {h : V → Real} {H κ D : Real},
+  Fixation.Root G r₀ R h H κ D → SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → LT.lt
+      (OfNat.ofNat 0) κ →
+  LT.lt (OfNat.ofNat 0) D → (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → LE.le r r₀ → LE.le (Fixation.absorptionTime G r (Fixation.uniformStart V))
+    (ENNReal.ofReal
+      (HAdd.hAdd
+        (HMul.hMul (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) r₀) κ)
+          (Finset.sum Finset.univ (fun (v : V) => Real.log (HAdd.hAdd (OfNat.ofNat 1) (h v)))))
+        (HMul.hMul
+          (HDiv.hDiv
+            (HMul.hMul (HMul.hMul (HAdd.hAdd (HDiv.hDiv (HMul.hMul (OfNat.ofNat 2) r₀) κ) (OfNat.ofNat 1)) r₀)
+              (HPow.hPow D (OfNat.ofNat 3))) (OfNat.ofNat 2))
+          (HMul.hMul (HDiv.hDiv (HPow.hPow (Fixation.value G Finset.univ) (OfNat.ofNat 2)) H)
+            (Finset.sum Finset.univ (fun (b : V) => h b))))))) :=
+  _
+
+def Fixation.Tower.graph (A n L s q : Nat) : SimpleGraph (Fixation.Tower.Vert A n L s) :=
+  SimpleGraph.mk (Fixation.Tower.Joined q) _ _
+
+def Fixation.temp.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Walk.578172510._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    [inst._@.Fixation.Walk.578172510._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  V → Real :=
+  fun {V : Type u_1} [inst._@.Fixation.Root.1061804643._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    [inst._@.Fixation.Root.1061804643._hygCtx._hyg.16 : DecidableRel (SimpleGraph.Adj G)] (v : V) =>
+  Finset.sum (SimpleGraph.neighborFinset G v) (fun (v : V) => Inv.inv (Nat.cast (SimpleGraph.degree G v)))
+
+def Fixation.nbrMean.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Root.3212608019._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    [inst._@.Fixation.Root.3212608019._hygCtx._hyg.16 : DecidableRel (SimpleGraph.Adj G)],
+  (V → Real) → V → Real :=
+  fun {V : Type u_1} [inst._@.Fixation.Root.3212608019._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    [inst._@.Fixation.Root.3212608019._hygCtx._hyg.16 : DecidableRel (SimpleGraph.Adj G)] (h : V → Real) (v : V) =>
+  HMul.hMul (Finset.sum (SimpleGraph.neighborFinset G v) (fun (h : V) => h h))
+    (Inv.inv (Nat.cast (SimpleGraph.degree G v)))
+
+def Fixation.value.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Root.4084703189._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    [inst._@.Fixation.Root.4084703189._hygCtx._hyg.16 : DecidableRel (SimpleGraph.Adj G)],
+  Finset V → Real :=
+  fun {V : Type u_1} [inst._@.Fixation.Root.4084703189._hygCtx._hyg.3 : Fintype V] (G : SimpleGraph V)
+    [inst._@.Fixation.Root.4084703189._hygCtx._hyg.16 : DecidableRel (SimpleGraph.Adj G)] (X : Finset V) =>
+  Finset.sum X (fun (v : V) => Inv.inv (Nat.cast (SimpleGraph.degree G v)))
+
+def Fixation.Complete.start :
+  Real → Nat → Real :=
+  fun (r : Real) (N : Nat) =>
+  HDiv.hDiv (HMul.hMul (Inv.inv r) (Fixation.Complete.conv r N N)) (Fixation.Complete.geo r N)
+
+def Fixation.Complete.conv (r : Real) (N a._@._internal._hyg.0 : Nat) : Real :=
+  Finset.sum (Finset.range a._@._internal._hyg.0)
+    (fun (j : Nat) =>
+    HMul.hMul (Fixation.Complete.wait r N j) (Fixation.Complete.geo r (HSub.hSub a._@._internal._hyg.0 j)))
+
+def Fixation.Complete.wait (r : Real) (N a._@._internal._hyg.0 : Nat) : Real :=
+  HDiv.hDiv
+    (HMul.hMul (HSub.hSub (Nat.cast N) (OfNat.ofNat 1))
+      (HAdd.hAdd (HSub.hSub (Nat.cast N) (Nat.cast a._@._internal._hyg.0))
+        (HMul.hMul r (Nat.cast a._@._internal._hyg.0))))
+    (HMul.hMul (Nat.cast a._@._internal._hyg.0) (HSub.hSub (Nat.cast N) (Nat.cast a._@._internal._hyg.0)))
+
+def Fixation.Complete.geo :
+  Real → Nat → Real :=
+  fun (r : Real) (k : Nat) => Finset.sum (Finset.range k) (fun (i : Nat) => HPow.hPow (Inv.inv r) i)
+
+theorem Fixation.sq_mul_deriv_le_fixationTime.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Slope.1201571707._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Slope.1201571707._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Slope.1201571707._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → And
+    (DifferentiableAt Real (Fixation.fixationProbability G) (OfNat.ofNat 1))
+    (LE.le
+      (ENNReal.ofReal
+        (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card V)) (OfNat.ofNat 2))
+          (deriv (Fixation.fixationProbability G) (OfNat.ofNat 1))))
+      (Fixation.fixationTime G (OfNat.ofNat 1) (Fixation.uniformStart V))) :=
+  _
+
+theorem Fixation.hasDerivAt_fixationProbability.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Slope.2253335460._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Slope.2253335460._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Slope.2253335460._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → HasDerivAt (Fixation.fixationProbability G)
+    (Fixation.slopeOne G) (OfNat.ofNat 1) :=
+  _
+
+theorem Fixation.fixationTime_eq_mergeMean.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Slope.2643663187._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Slope.2643663187._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Slope.2643663187._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → Eq
+    (Fixation.fixationTime G (OfNat.ofNat 1) (Fixation.uniformStart V))
+    (ENNReal.ofReal (Fixation.mergeMean G Finset.univ)) :=
+  _
+
+def Fixation.mergeMean.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Equal.2687246099._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Equal.2687246099._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.Equal.2687246099._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Finset V → Real :=
+  fun {V : Type u_1} [inst._@.Fixation.Slope.4112859448._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Slope.4112859448._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.Slope.4112859448._hygCtx._hyg.16 : DecidableRel (SimpleGraph.Adj G)] (A : Finset V) =>
+  tsum (fun (t : Nat) => Fixation.unmerged (Fixation.evP G) Fixation.move t A) (SummationFilter.unconditional Nat)
+
+def Fixation.slopeOne.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Slope.364244667._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Slope.364244667._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.Slope.364244667._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real :=
+  fun {V : Type u_1} [inst._@.Fixation.Slope.364244667._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Slope.364244667._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.Slope.364244667._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] =>
+  HDiv.hDiv
+    (Finset.sum Finset.univ
+      (fun (x : V) =>
+      Finset.sum (SimpleGraph.neighborFinset G x)
+        (fun (y : V) =>
+        HMul.hMul
+          (HMul.hMul (Inv.inv (Nat.cast (SimpleGraph.degree G x))) (Inv.inv (Nat.cast (SimpleGraph.degree G y))))
+          (Fixation.mergeMean G (Insert.insert x (Singleton.singleton y))))))
+    (HMul.hMul (HPow.hPow (Nat.cast (Fintype.card V)) (OfNat.ofNat 2))
+      (Finset.sum Finset.univ (fun (x : V) => Inv.inv (Nat.cast (SimpleGraph.degree G x)))))
+
+def Fixation.fixationProbability.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Slope.2130687623._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Slope.2130687623._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.Slope.2130687623._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → Real :=
+  fun {V : Type u_1} [inst._@.Fixation.Slope.2130687623._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Slope.2130687623._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.Slope.2130687623._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] (r : Real) =>
+  MeasureTheory.Measure.real (Fixation.chain (Fixation.bdStep G r) (Fixation.uniformStart V))
+    (Fixation.reach Finset.univ)
+
+theorem Fixation.complete_fastest_of_single.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Regular.4072814324._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Regular.4072814324._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Regular.4072814324._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {d : Nat},
+  SimpleGraph.Connected G → SimpleGraph.IsRegularOfDegree G d → LE.le (OfNat.ofNat 3) (Fintype.card V) → Ne G
+      Top.top →
+  (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (μ₀ : MeasureTheory.Measure (Finset V))
+    [inst._@.Fixation.Regular.4072814324._hygCtx._hyg.45 : MeasureTheory.IsProbabilityMeasure μ₀],
+  Fixation.SingleMutant μ₀ → And
+    (LT.lt (Fixation.absorptionTime Top.top r μ₀) (Fixation.absorptionTime G r μ₀))
+    (And (LT.lt (Fixation.fixationTime Top.top r μ₀) (Fixation.fixationTime G r μ₀))
+      (LT.lt (Fixation.extinctionTime Top.top r μ₀) (Fixation.extinctionTime G r μ₀))))) :=
+  _
+
+theorem Fixation.complete_fastest.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Regular.2573968282._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Regular.2573968282._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Regular.2573968282._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {d : Nat},
+  SimpleGraph.Connected G → SimpleGraph.IsRegularOfDegree G d → LE.le (OfNat.ofNat 3) (Fintype.card V) → Ne G
+      Top.top →
+  (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (v : V),
+  And
+    (LT.lt (Fixation.absorptionTime Top.top r (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+      (Fixation.absorptionTime G r (MeasureTheory.Measure.dirac (Singleton.singleton v))))
+    (And
+      (LT.lt (Fixation.fixationTime Top.top r (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+        (Fixation.fixationTime G r (MeasureTheory.Measure.dirac (Singleton.singleton v))))
+      (LT.lt (Fixation.extinctionTime Top.top r (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+        (Fixation.extinctionTime G r (MeasureTheory.Measure.dirac (Singleton.singleton v))))))) :=
+  _
+
+theorem Fixation.complete_fastest_uniform.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Regular.3814773135._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Regular.3814773135._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Regular.3814773135._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {d : Nat},
+  SimpleGraph.Connected G → SimpleGraph.IsRegularOfDegree G d → LE.le (OfNat.ofNat 3) (Fintype.card V) → Ne G
+      Top.top →
+  (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → And
+    (LT.lt (Fixation.absorptionTime Top.top r (Fixation.uniformStart V))
+      (Fixation.absorptionTime G r (Fixation.uniformStart V)))
+    (And
+      (LT.lt (Fixation.fixationTime Top.top r (Fixation.uniformStart V))
+        (Fixation.fixationTime G r (Fixation.uniformStart V)))
+      (LT.lt (Fixation.extinctionTime Top.top r (Fixation.uniformStart V))
+        (Fixation.extinctionTime G r (Fixation.uniformStart V))))) :=
+  _
+
+def Fixation.extinctionTime.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.BD.2094526463._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.BD.2094526463._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.BD.2094526463._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  Real → MeasureTheory.Measure (Finset V) → ENNReal :=
+  fun {V : Type u_1} [inst._@.Fixation.Regular.3875875296._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Regular.3875875296._hygCtx._hyg.6 : DecidableEq V] (G : SimpleGraph V)
+    [inst._@.Fixation.Regular.3875875296._hygCtx._hyg.19 : DecidableRel (SimpleGraph.Adj G)] (r : Real)
+    (μ₀ : MeasureTheory.Measure (Finset V)) =>
+  MeasureTheory.lintegral
+    (ProbabilityTheory.cond (Fixation.chain (Fixation.bdStep G r) μ₀)
+      (Fixation.reach EmptyCollection.emptyCollection))
+    (fun («ω» : Nat → Finset V) =>
+    Fixation.hitTime (Insert.insert EmptyCollection.emptyCollection (Singleton.singleton Finset.univ)) «ω»)
+
+def Fixation.SingleMutant.{u_1} :
+  forall {V : Type u_1}, MeasureTheory.Measure (Finset V) → Prop :=
+  fun {V : Type u_1} (μ₀ : MeasureTheory.Measure (Finset V)) =>
+  forall (X : Finset V),
+  Ne (Finset.card X) (OfNat.ofNat 1) → Eq (MeasureTheory.Measure.real μ₀ (Singleton.singleton X)) (OfNat.ofNat 0)
+
+theorem Fixation.fix_regular.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Regular.1329549943._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Regular.1329549943._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Regular.1329549943._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {d : Nat},
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → SimpleGraph.IsRegularOfDegree G d → (forall (X : Finset V),
+  Eq (Fixation.fix G r X)
+    (HDiv.hDiv (Finset.sum (Finset.range (Finset.card X)) (fun (i : Nat) => HPow.hPow (Inv.inv r) i))
+      (Finset.sum (Finset.range (Fintype.card V)) (fun (i : Nat) => HPow.hPow (Inv.inv r) i))))) :=
+  _
+
+theorem Fixation.lt_mergeMean_univ.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Regular.446522068._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Regular.446522068._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Regular.446522068._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {d : Nat},
+  SimpleGraph.Connected G → SimpleGraph.IsRegularOfDegree G d → LE.le (OfNat.ofNat 3) (Fintype.card V) → Ne G
+      Top.top →
+  LT.lt (HPow.hPow (HSub.hSub (Nat.cast (Fintype.card V)) (OfNat.ofNat 1)) (OfNat.ofNat 2))
+    (Fixation.mergeMean G Finset.univ) :=
+  _
+
+theorem Fixation.complete_loses_near_one :
+  forall {ε : Real},
+  LT.lt (OfNat.ofNat 0) ε → Exists
+    (fun (r₁ : Real) =>
+    And (LT.lt (OfNat.ofNat 1) r₁)
+      (forall (r : Real),
+      LT.lt (OfNat.ofNat 1) r → LT.lt r r₁ → Exists
+        (fun (N₀ : Nat) =>
+        forall (N : Nat),
+        LE.le N₀ N → Exists
+          (fun (G : SimpleGraph (Fin N)) =>
+          Exists
+            (fun (x._@.Fixation.NearOne.3620220942._hygCtx._hyg.87 : DecidableRel (SimpleGraph.Adj G)) =>
+            And (SimpleGraph.Connected G)
+              (And
+                (forall (v : Fin N),
+                LE.le (Fixation.fixationTime G r (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+                  (HMul.hMul (ENNReal.ofReal ε) (Fixation.fixationTime Top.top r (Fixation.uniformStart (Fin N)))))
+                (LE.le (Fixation.fixationTime G r (Fixation.uniformStart (Fin N)))
+                  (HMul.hMul (ENNReal.ofReal ε)
+                    (Fixation.fixationTime Top.top r (Fixation.uniformStart (Fin N))))))))))) :=
+  _
+
+theorem Fixation.conditional_le.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Conditional.4288432416._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Conditional.4288432416._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Conditional.4288432416._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → (forall {F Ψ : Finset V → Real} {c : Real},
+  LE.le (OfNat.ofNat 0) c → (forall (X : Finset V), LE.le (OfNat.ofNat 0) (F X)) → (forall (X : Finset V) (v : V),
+    LE.le (F (Insert.insert v X)) (F X)) →
+  (forall (X : Finset V), LE.le (Fixation.fix G r X) (Ψ X)) → (forall (X : Finset V),
+    Ne X EmptyCollection.emptyCollection → Ne X Finset.univ → LE.le (OfNat.ofNat 1)
+      (HAdd.hAdd (HSub.hSub (F X) (Fixation.bdOp G r F X))
+        (HMul.hMul c (HSub.hSub (OfNat.ofNat 1) (HDiv.hDiv (Fixation.bdOp G r Ψ X) (Ψ X)))))) →
+  (forall (v : V),
+  LE.le (Fixation.fixationTime G r (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+    (ENNReal.ofReal
+      (HAdd.hAdd (F (Singleton.singleton v))
+        (HMul.hMul c
+          (Real.log (HDiv.hDiv (Ψ (Singleton.singleton v)) (Fixation.fix G r (Singleton.singleton v)))))))))) :=
+  _
+
+theorem Fixation.fix_mono.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Conditional.2041959072._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Conditional.2041959072._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Conditional.2041959072._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LE.le (OfNat.ofNat 1) r → (forall {X Y : Finset V},
+  LE.le X Y → LE.le (Fixation.fix G r X) (Fixation.fix G r Y))) :=
+  _
+
+inductive Fixation.Core.{u_1} {V : Type u_1} [inst._@.Fixation.Near.706532051._hygCtx._hyg.15 : Fintype V]
+  [inst._@.Fixation.Near.706532051._hygCtx._hyg.18 : DecidableEq V] (G : SimpleGraph V)
+  [inst._@.Fixation.Near.706532051._hygCtx._hyg.23 : DecidableRel (SimpleGraph.Adj G)] :
+  Real → Real → Real → Real → Finset V → (V → Real) → Real → Prop
+
+theorem Fixation.Core.fixationTime_le.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.Near.774097212._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.Near.774097212._hygCtx._hyg.6 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.Near.774097212._hygCtx._hyg.11 : DecidableRel (SimpleGraph.Adj G)] {s ι κ δ : Real}
+    {R : Finset V} {h : V → Real} {H : Real},
+  Fixation.Core G s ι κ δ R h H → SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → LT.lt
+      (OfNat.ofNat 0) s →
+  LE.le s (OfNat.ofNat 1) → LT.lt (OfNat.ofNat 0) ι → LE.le ι (OfNat.ofNat 1) → LE.le
+      (HMul.hMul (OfNat.ofNat 12) s) κ →
+  (forall {Δ : Nat → Real},
+  (forall (i : Nat), LE.le (OfNat.ofNat 0) (Δ i)) → (forall (k : Nat),
+    LE.le (Δ k) (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) s) (Δ (HAdd.hAdd k (OfNat.ofNat 1))))) →
+  (forall (k : Nat),
+    LE.le (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd k (OfNat.ofNat 1))) (Finset.card R) → LE.le (OfNat.ofNat 2)
+      (HMul.hMul (HAdd.hAdd (Nat.cast k) (OfNat.ofNat 1))
+        (HSub.hSub
+          (HMul.hMul ι (HSub.hSub (HMul.hMul (HAdd.hAdd (OfNat.ofNat 1) s) (Δ (HAdd.hAdd k (OfNat.ofNat 1)))) (Δ k)))
+          (HMul.hMul δ (Δ k))))) →
+  (forall (k : Nat),
+    LT.lt (Finset.card R) (HMul.hMul (OfNat.ofNat 2) (HAdd.hAdd k (OfNat.ofNat 1))) → LE.le
+        (HAdd.hAdd k (OfNat.ofNat 1)) (Finset.card R) →
+    LE.le (HMul.hMul (HMul.hMul δ (HAdd.hAdd (Nat.cast k) (OfNat.ofNat 1))) (Δ k))
+      (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 2))) →
+  (forall (v : V),
+  LE.le (Fixation.fixationTime G (HAdd.hAdd (OfNat.ofNat 1) s) (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+    (ENNReal.ofReal
+      (HMul.hMul (HMul.hMul (OfNat.ofNat 2) (Nat.cast (Fintype.card V)))
+        (HAdd.hAdd
+          (HAdd.hAdd
+            (HAdd.hAdd
+              (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) (HMul.hMul ι s))
+                (Real.log (HAdd.hAdd (OfNat.ofNat 1) (HDiv.hDiv (Finset.sum Finset.univ (fun (v : V) => h v)) H))))
+              (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) κ)
+                (Real.log (HAdd.hAdd (OfNat.ofNat 1) (Finset.sum Finset.univ (fun (v : V) => h v))))))
+            (Finset.sum (Finset.range (Finset.card R))
+              (fun (k._@.Init.Grind.Ring.CommSolver.331617650._hygCtx._hyg.41 : Nat) =>
+              Δ k._@.Init.Grind.Ring.CommSolver.331617650._hygCtx._hyg.41)))
+          (HMul.hMul (HDiv.hDiv (OfNat.ofNat 4) κ) (Real.log (Nat.cast (Fintype.card V))))))))) :=
+  _
+
+theorem Fixation.le_fixationTime_top.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.TopLower.1622764777._hygCtx._hyg.3 : Fintype V]
+    [inst._@.Fixation.TopLower.1622764777._hygCtx._hyg.6 : DecidableEq V] {s : Real},
+  LT.lt (OfNat.ofNat 0) s → LE.le (OfNat.ofNat 2) (Fintype.card V) → LE.le (OfNat.ofNat 1)
+      (HMul.hMul s (HSub.hSub (Nat.cast (Fintype.card V)) (OfNat.ofNat 1))) →
+  (forall {M : Nat},
+  LE.le (OfNat.ofNat 1) (HMul.hMul s (HAdd.hAdd (Nat.cast M) (OfNat.ofNat 1))) → LE.le (HAdd.hAdd M (OfNat.ofNat 1))
+      (Fintype.card V) →
+  (forall {μ₀ : MeasureTheory.Measure (Finset V)}
+    [inst._@.Fixation.TopLower.1622764777._hygCtx._hyg.64 : MeasureTheory.IsProbabilityMeasure μ₀],
+  Fixation.SingleMutant μ₀ → LE.le
+    (ENNReal.ofReal
+      (HMul.hMul (HDiv.hDiv (Nat.cast (Fintype.card V)) (HMul.hMul (OfNat.ofNat 4) s))
+        (Real.log (HDiv.hDiv (Nat.cast (Fintype.card V)) (HAdd.hAdd (Nat.cast M) (OfNat.ofNat 1))))))
+    (Fixation.fixationTime Top.top (HAdd.hAdd (OfNat.ofNat 1) s) μ₀))) :=
+  _
+
+def Fixation.Rook.Link :
+  forall {n : Nat}, (Nat → Nat) → SimpleGraph (Fin n) → Fin n → Nat → Fin n → Nat → Prop :=
+  fun {n : Nat} (b : Nat → Nat) (Γ : SimpleGraph (Fin n)) (p : Fin n) (i : Nat) (p' : Fin n) (j : Nat) =>
+  Or (And (Eq (HAdd.hAdd i (OfNat.ofNat 1)) j) (Eq (HDiv.hDiv (Fin.val p) (b i)) (HDiv.hDiv (Fin.val p') (b i))))
+    (Or (And (Eq (HAdd.hAdd j (OfNat.ofNat 1)) i) (Eq (HDiv.hDiv (Fin.val p) (b j)) (HDiv.hDiv (Fin.val p') (b j))))
+      (And (Eq i (OfNat.ofNat 0)) (And (Eq j (OfNat.ofNat 0)) (SimpleGraph.Adj Γ p p'))))
+
+def Fixation.Rook.Joined :
+  forall {A n L s : Nat},
+  (Nat → Nat) → SimpleGraph (Fin n) → Fixation.Tower.Vert A n L s → Fixation.Tower.Vert A n L s → Prop :=
+  fun {A n L s : Nat} (b : Nat → Nat) (Γ : SimpleGraph (Fin n))
+    (x._@.Fixation.Rook.1175775857._hygCtx._hyg.39 x._@.Fixation.Rook.1175775857._hygCtx._hyg.40 :
+      Fixation.Tower.Vert A n L s) =>
+  Fixation.Rook.Joined.match_1
+    (fun (x._@.Fixation.Rook.1175775857._hygCtx.39.Fixation.Rook.1175775857._hygCtx._hyg.59
+        x._@.Fixation.Rook.1175775857._hygCtx.40.Fixation.Rook.1175775857._hygCtx._hyg.62 :
+        Fixation.Tower.Vert A n L s) =>
+    Prop) x._@.Fixation.Rook.1175775857._hygCtx._hyg.39 x._@.Fixation.Rook.1175775857._hygCtx._hyg.40
+    (fun (x y : Prod (Fin n) (Sigma (fun (j : Fin L) => Fin (HPow.hPow A (Fin.val j))))) =>
+    Fixation.Rook.Link b Γ (Prod.fst x) (Fin.val (Sigma.fst (Prod.snd x))) (Prod.fst y)
+      (Fin.val (Sigma.fst (Prod.snd y))))
+    (fun (x : Prod (Fin n) (Sigma (fun (j : Fin L) => Fin (HPow.hPow A (Fin.val j)))))
+      (val._@.Fixation.Rook.1175775857._hygCtx._hyg.89 : Fin s) =>
+    Eq (HAdd.hAdd (Fin.val (Sigma.fst (Prod.snd x))) (OfNat.ofNat 1)) L)
+    (fun (val._@.Fixation.Rook.1175775857._hygCtx._hyg.114 : Fin s)
+      (y : Prod (Fin n) (Sigma (fun (j : Fin L) => Fin (HPow.hPow A (Fin.val j))))) =>
+    Eq (HAdd.hAdd (Fin.val (Sigma.fst (Prod.snd y))) (OfNat.ofNat 1)) L)
+    (fun (val._@.Fixation.Rook.1175775857._hygCtx._hyg.141 val._@.Fixation.Rook.1175775857._hygCtx._hyg.140 : Fin s) =>
+    False)
+
+def Fixation.Rook.graph (A : Nat) :
+  forall {n : Nat} (L s : Nat), (Nat → Nat) → SimpleGraph (Fin n) → SimpleGraph (Fixation.Tower.Vert A n L s) :=
+  fun {n : Nat} (L s : Nat) (b : Nat → Nat) (Γ : SimpleGraph (Fin n)) =>
+  SimpleGraph.mk (Fixation.Rook.Joined b Γ) _ _
+
+def Fixation.Rook.rook (m : Nat) : SimpleGraph (Fin (HMul.hMul m m)) :=
+  SimpleGraph.mk
+    (fun (p p' : Fin (HMul.hMul m m)) =>
+    And (Ne p p')
+      (Or (Eq (Prod.fst (Fixation.Rook.square m p)) (Prod.fst (Fixation.Rook.square m p')))
+        (Eq (Prod.snd (Fixation.Rook.square m p)) (Prod.snd (Fixation.Rook.square m p'))))) _ _
+
+inductive Fixation.Rook.Good : Nat → Nat → Nat → Nat → Nat → Prop
+
+theorem Fixation.Rook.Good.core :
+  forall {A q₀ t l s : Nat},
+  Fixation.Rook.Good A q₀ t l s → (forall {a : Real},
+  LE.le (OfNat.ofNat 48) (HMul.hMul a (HMul.hMul (Nat.cast A) (Nat.cast q₀))) → Fixation.Core
+    (Fixation.Rook.G A q₀ t l s) a (HDiv.hDiv (OfNat.ofNat 1) (OfNat.ofNat 6))
+    (Inv.inv (HMul.hMul (OfNat.ofNat 6) (Nat.cast A)))
+    (Inv.inv (HMul.hMul (Nat.cast A) (HPow.hPow (Nat.cast q₀) (OfNat.ofNat 2))))
+    (Finset.filter
+      (fun (v :
+          Fixation.Tower.Vert A (HMul.hMul (Fixation.Rook.side A q₀ t l) (Fixation.Rook.side A q₀ t l))
+            (HAdd.hAdd l (OfNat.ofNat 2)) s) =>
+      Eq (Fixation.Tower.lev v) (OfNat.ofNat 0)) Finset.univ)
+    (fun (v :
+        Fixation.Tower.Vert A (HMul.hMul (Fixation.Rook.side A q₀ t l) (Fixation.Rook.side A q₀ t l))
+          (HAdd.hAdd l (OfNat.ofNat 2)) s) =>
+    HPow.hPow (HMul.hMul (Nat.cast A) (Nat.cast q₀)) (HSub.hSub (HAdd.hAdd l (OfNat.ofNat 2)) (Fixation.Tower.lev v)))
+    (HPow.hPow (HMul.hMul (Nat.cast A) (Nat.cast q₀)) (HAdd.hAdd l (OfNat.ofNat 2)))) :=
+  _
+
+theorem Fixation.fixationTime_uniform_le.{u_1} :
+  forall {V : Type u_1} [inst._@.Fixation.NearOne.4044157371._hygCtx._hyg.4 : Fintype V]
+    [inst._@.Fixation.NearOne.4044157371._hygCtx._hyg.7 : DecidableEq V] {G : SimpleGraph V}
+    [inst._@.Fixation.NearOne.4044157371._hygCtx._hyg.18 : DecidableRel (SimpleGraph.Adj G)],
+  SimpleGraph.Connected G → LE.le (OfNat.ofNat 2) (Fintype.card V) → (forall {r : Real},
+  LT.lt (OfNat.ofNat 0) r → (forall (v : V), LT.lt (OfNat.ofNat 0) (Fixation.fix G r (Singleton.singleton v))) →
+  (forall {c : ENNReal},
+  (forall (v : V), LE.le (Fixation.fixationTime G r (MeasureTheory.Measure.dirac (Singleton.singleton v))) c) → LE.le
+    (Fixation.fixationTime G r (Fixation.uniformStart V)) c)) :=
+  _
+
+theorem Fixation.complete_loses_rate :
+  forall {a : Real},
+  LT.lt (OfNat.ofNat 0) a → LE.le a (Real.exp (Neg.neg (OfNat.ofNat 100))) → Exists
+    (fun (N₀ : Nat) =>
+    forall (N : Nat),
+    LE.le N₀ N → Exists
+      (fun (G : SimpleGraph (Fin N)) =>
+      Exists
+        (fun (x._@.Fixation.NearOne.1657172038._hygCtx._hyg.61 : DecidableRel (SimpleGraph.Adj G)) =>
+        And (SimpleGraph.Connected G)
+          (And
+            (forall (v : Fin N),
+            LE.le
+              (Fixation.fixationTime G (HAdd.hAdd (OfNat.ofNat 1) a)
+                (MeasureTheory.Measure.dirac (Singleton.singleton v)))
+              (HMul.hMul
+                (ENNReal.ofReal
+                  (HDiv.hDiv (HMul.hMul (OfNat.ofNat 20000) (Real.log (Real.log (HDiv.hDiv (OfNat.ofNat 1) a))))
+                    (Real.log (HDiv.hDiv (OfNat.ofNat 1) a))))
+                (Fixation.fixationTime Top.top (HAdd.hAdd (OfNat.ofNat 1) a) (Fixation.uniformStart (Fin N)))))
+            (LE.le (Fixation.fixationTime G (HAdd.hAdd (OfNat.ofNat 1) a) (Fixation.uniformStart (Fin N)))
+              (HMul.hMul
+                (ENNReal.ofReal
+                  (HDiv.hDiv (HMul.hMul (OfNat.ofNat 20000) (Real.log (Real.log (HDiv.hDiv (OfNat.ofNat 1) a))))
+                    (Real.log (HDiv.hDiv (OfNat.ofNat 1) a))))
+                (Fixation.fixationTime Top.top (HAdd.hAdd (OfNat.ofNat 1) a) (Fixation.uniformStart (Fin N))))))))) :=
+  _
+
+axiom propext {a b : Prop} : Iff a b → Eq a b
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Prop} {a b : α} : r a b → Eq (Quot.mk r a) (Quot.mk r b)
+

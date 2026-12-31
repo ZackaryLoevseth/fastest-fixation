@@ -1,0 +1,149 @@
+Output of neutral_all_graphs.cpp, 23 December 2026 (UTC).
+
+Program   neutral_all_graphs.cpp   sha256 96bdea00aa0ca5d32766743eaac27bd8fccdc038c10a64ceffd4ed798fe8d3da
+          g++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0,  g++ -O3 -march=native -std=c++17
+Graphs    geng of nauty 2.8.8 (Ubuntu package nauty 2.8.8+ds-5, where the program is called nauty-geng)
+Command   geng -cq N i/m | ./neutral_all_graphs        N <= 8 in one part, N = 9 in 4 parts, N = 10 in 16 parts
+
+For every part: the exit statuses of geng and of the program (0 0 = no error; the program ends with an error unless both
+inequalities are proved for every graph that is not complete), the number of lines and the sha256 of the list of graphs in
+graph6 format that geng wrote, and the line that the program printed.
+In that line: [a, b] encloses the smallest ratio, then the graph, then a lower bound for the second smallest ratio of the part.
+Ratio i is T_con/(N-1)^2, ratio ii is T_con/(2N(N-1) rho'(1)), both at r = 1.  All bounds are rounded outwards.
+
+N = 3, part 0/1:  exit 0 0  lines 2  sha256 5966edf890849db6cb03626431916231a81a30c9db9a4781a4a8f2e5dc7e6129
+    N 3 graphs 2 complete 1 solved_completely 1 not_proved_i 0 not_proved_ii 0
+        least_i  [1.749999999, 1.750000001] BW
+        least_ii [1.640624999, 1.640625001] BW
+
+N = 4, part 0/1:  exit 0 0  lines 6  sha256 d7da485669f2dc74b81c02f18774a07430937684896833d59f138b10debb5005
+    N 4 graphs 6 complete 1 solved_completely 3 not_proved_i 0 not_proved_ii 0
+        least_i  [1.111111111, 1.111111112] C] next >= 1.192550502
+        least_ii [1.111111111, 1.111111112] C] next >= 1.174751238
+
+N = 5, part 0/1:  exit 0 0  lines 21  sha256 8169b01acd1570bf0d464cb7b4cf17ebb263035dc664de84ce41b8dd9618e301
+    N 5 graphs 21 complete 1 solved_completely 14 not_proved_i 0 not_proved_ii 0
+        least_i  [1.076137760, 1.076137764] D]{ next >= 1.076454109
+        least_ii [1.070818221, 1.070818230] D^{ next >= 1.075162997
+
+N = 6, part 0/1:  exit 0 0  lines 112  sha256 9fd4d2161400fc5f302fe1adc8c2b1230c312a15b15d0e2a343a02d75dd5cbfa
+    N 6 graphs 112 complete 1 solved_completely 75 not_proved_i 0 not_proved_ii 0
+        least_i  [1.037688834, 1.037688838] E^~w next >= 1.039393937
+        least_ii [1.035308812, 1.035308820] E^~w next >= 1.039393935
+
+N = 7, part 0/1:  exit 0 0  lines 853  sha256 eca7b9f61b5f54fe98f23f8b4e2baf77be08cd392911e0655fc8b7a72640fae1
+    N 7 graphs 853 complete 1 solved_completely 599 not_proved_i 0 not_proved_ii 0
+        least_i  [1.021232907, 1.021232914] F^~~w next >= 1.029806526
+        least_ii [1.020048178, 1.020048191] F^~~w next >= 1.029230641
+
+N = 8, part 0/1:  exit 0 0  lines 11117  sha256 37010dfb9ca35c86bcbfd488c3e4cadcb3e918dc8c6acebd81ea966e79c35a84
+    N 8 graphs 11117 complete 1 solved_completely 8336 not_proved_i 0 not_proved_ii 0
+        least_i  [1.013104380, 1.013104388] G^~~~{ next >= 1.019906430
+        least_ii [1.012446944, 1.012446959] G^~~~{ next >= 1.019404695
+
+N = 9, part 0/4:  exit 0 0  lines 65533  sha256 203a7913846d124ab2db24cf7b168d73b504990a15bba369ea25dc91ffabf3fc
+    N 9 graphs 65533 complete 0 solved_completely 73 not_proved_i 0 not_proved_ii 0
+        least_i  [1.016011602, 1.016011607] H]~v~z~ next >= 1.016118307
+        least_ii [1.015923794, 1.015923806] H]~v~~~ next >= 1.015984440
+N = 9, part 1/4:  exit 0 0  lines 47296  sha256 9edf55db7674815782fdcd5b1aa0b0d6d0f1bc60e8ed50a0fada6431d38aecd9
+    N 9 graphs 47296 complete 0 solved_completely 92 not_proved_i 0 not_proved_ii 0
+        least_i  [1.013826167, 1.013826178] H]~~~~~ next >= 1.032565919
+        least_ii [1.013444859, 1.013444878] H]~~~~~ next >= 1.032686718
+N = 9, part 2/4:  exit 0 0  lines 94487  sha256 eebcab76278f8e34e252435395293a8cb5d51f8658aabdb46fce256b13498998
+    N 9 graphs 94487 complete 0 solved_completely 65 not_proved_i 0 not_proved_ii 0
+        least_i  [1.008642374, 1.008642381] H^~~~~~ next >= 1.027247170
+        least_ii [1.008247908, 1.008247922] H^~~~~~ next >= 1.027589721
+N = 9, part 3/4:  exit 0 0  lines 53764  sha256 1d2193b183d27d5ca81ac196b65fc0eebe2e5642c14a072f18bc7ff5d19b2f73
+    N 9 graphs 53764 complete 1 solved_completely 78 not_proved_i 0 not_proved_ii 0
+        least_i  [1.024468850, 1.024468858] HV~~~~~ next >= 1.025325982
+        least_ii [1.022928767, 1.022928782] HV~~~~~ next >= 1.024462429
+
+N = 10, part 0/16:  exit 0 0  lines 602072  sha256 49c56d38222f29550e94ea534b167b999c17d8aea06194e42f99fedc9894601b
+    N 10 graphs 602072 complete 0 solved_completely 155 not_proved_i 0 not_proved_ii 0
+        least_i  [1.028073321, 1.028073333] IQ~vv~}~o next >= 1.028648296
+        least_ii [1.028007158, 1.028007182] IQ~vv~}~o next >= 1.028648291
+N = 10, part 1/16:  exit 0 0  lines 508270  sha256 7f03742ff9bfbfceb0549670629dc8ba3c68de760355cf186b74ceb07cb83c72
+    N 10 graphs 508270 complete 0 solved_completely 179 not_proved_i 0 not_proved_ii 0
+        least_i  [1.021488779, 1.021488788] I]y~~z~~w next >= 1.022632999
+        least_ii [1.021443644, 1.021443661] I]y~~z~~w next >= 1.022924654
+N = 10, part 2/16:  exit 0 0  lines 562497  sha256 b4910af2fe05211463a35af748f963b3118ff62a62bfb696aad2ffbd61efe18b
+    N 10 graphs 562497 complete 0 solved_completely 280 not_proved_i 0 not_proved_ii 0
+        least_i  [1.023090440, 1.023090449] IU~v~z~~w next >= 1.025128682
+        least_ii [1.022431009, 1.022431027] IU~v~z~~w next >= 1.023982908
+N = 10, part 3/16:  exit 0 0  lines 607709  sha256 2e420284a34b227e03d65404bba53f4b48742ef885a4e7e03fb73bfdd29d336b
+    N 10 graphs 607709 complete 0 solved_completely 429 not_proved_i 0 not_proved_ii 0
+        least_i  [1.018157062, 1.018157074] I]z~~~~~w next >= 1.024226519
+        least_ii [1.017527549, 1.017527573] I]z~~~~~w next >= 1.023651917
+N = 10, part 4/16:  exit 0 0  lines 319966  sha256 f095ffbd113ffdb466a2ceeaba8a1a150604403154a0facecde7dae8849954b6
+    N 10 graphs 319966 complete 0 solved_completely 472 not_proved_i 0 not_proved_ii 0
+        least_i  [1.018103607, 1.018103617] I]~vv~~~w next >= 1.027689370
+        least_ii [1.017812402, 1.017812422] I]~vv~~~w next >= 1.027657979
+N = 10, part 5/16:  exit 0 0  lines 586883  sha256 c2748a57d547b57e40eb6b570225136455e11b62c54f504938e5dab31196cf31
+    N 10 graphs 586883 complete 0 solved_completely 163 not_proved_i 0 not_proved_ii 0
+        least_i  [1.011977705, 1.011977716] I]~v~z~~o next >= 1.012086692
+        least_ii [1.011914130, 1.011914152] I]~v~~~~w next >= 1.011977702
+N = 10, part 6/16:  exit 0 0  lines 879635  sha256 be482bde1a12a479acfd3228696aa0fa2fe86d89bce5c7da172f4a4a63f32729
+    N 10 graphs 879635 complete 0 solved_completely 313 not_proved_i 0 not_proved_ii 0
+        least_i  [1.009933398, 1.009933405] I]~~~~~~w next >= 1.035259955
+        least_ii [1.009662745, 1.009662757] I]~~~~~~w next >= 1.034957658
+N = 10, part 7/16:  exit 0 0  lines 597745  sha256 935bf6c2ed72054b53477fc92fc3e2df9551ff714b2d208daedfd6bcbe69eefc
+    N 10 graphs 597745 complete 0 solved_completely 309 not_proved_i 0 not_proved_ii 0
+        least_i  [1.005994374, 1.005994382] I^~~~~~~w next >= 1.027622599
+        least_ii [1.005743249, 1.005743264] I^~~~~~~w next >= 1.027613764
+N = 10, part 8/16:  exit 0 0  lines 674677  sha256 b03b6bf8f022847bc9dd2fa0e2b63d324acbc5f4ea441e02ab9a5a02c4177b86
+    N 10 graphs 674677 complete 1 solved_completely 338 not_proved_i 0 not_proved_ii 0
+        least_i  [1.033696730, 1.033696741] IEzvvz}~o next >= 1.034385552
+        least_ii [1.033528319, 1.033528341] IEzvvz}~o next >= 1.034775773
+N = 10, part 9/16:  exit 0 0  lines 823542  sha256 7ccdc10c3f3c024d00f59a84e30931005157f0b0ad78a53881299cc95109237f
+    N 10 graphs 823542 complete 0 solved_completely 362 not_proved_i 0 not_proved_ii 0
+        least_i  [1.033235580, 1.033235589] ITzv~z}~o next >= 1.034418229
+        least_ii [1.032300281, 1.032300297] IT~~~~~~w next >= 1.033690033
+N = 10, part 10/16:  exit 0 0  lines 810514  sha256 66027341b0ab36dbd558ff54fa6db323ef13a7332341e793680b1160e18c71df
+    N 10 graphs 810514 complete 0 solved_completely 239 not_proved_i 0 not_proved_ii 0
+        least_i  [1.016736641, 1.016736652] IV~~~~~~w next >= 1.041045862
+        least_ii [1.015753151, 1.015753172] IV~~~~~~w next >= 1.041250989
+N = 10, part 11/16:  exit 0 0  lines 1078725  sha256 488b845023c3cdd235caf801631915680785bd7f33dca8a0d55309b176c0f180
+    N 10 graphs 1078725 complete 0 solved_completely 53 not_proved_i 0 not_proved_ii 0
+        least_i  [1.037642218, 1.037642229] IUZv~z}}w next >= 1.038319436
+        least_ii [1.036919729, 1.036919750] IUZv~z}}w next >= 1.039855358
+N = 10, part 12/16:  exit 0 0  lines 1335009  sha256 e40cb7a04dd55dbb5719df032701603eca5f574aae3c114227c2afadf81ab3d3
+    N 10 graphs 1335009 complete 0 solved_completely 165 not_proved_i 0 not_proved_ii 0
+        least_i  [1.028335475, 1.028335482] IUZ~vz}}o next >= 1.029027500
+        least_ii [1.028335471, 1.028335484] IUZ~vz}}o next >= 1.028493942
+N = 10, part 13/16:  exit 0 0  lines 789448  sha256 7a6c9cdf53f141a89857bf9305af311503fb76746220ddd6fed93e78128f77f4
+    N 10 graphs 789448 complete 0 solved_completely 177 not_proved_i 0 not_proved_ii 0
+        least_i  [1.024686736, 1.024686747] IUz~v~}~o next >= 1.025675515
+        least_ii [1.024538660, 1.024538681] IUz~v~}~o next >= 1.024924001
+N = 10, part 14/16:  exit 0 0  lines 764578  sha256 dcf01460f453224c503c99cab671b9ef8bd32ad42f4d9b8ab5fa2a5eed72d734
+    N 10 graphs 764578 complete 0 solved_completely 265 not_proved_i 0 not_proved_ii 0
+        least_i  [1.028029204, 1.028029215] IFzvV~}~o next >= 1.032136409
+        least_ii [1.027950398, 1.027950420] IFzvV~}~o next >= 1.030153538
+N = 10, part 15/16:  exit 0 0  lines 775301  sha256 e642564c3c3eaf88d6b782e6851ce1b8caa3750c66b18737a6df5fde40cb4c6c
+    N 10 graphs 775301 complete 0 solved_completely 221 not_proved_i 0 not_proved_ii 0
+        least_i  [1.024109609, 1.024109619] IU~vv~}~w next >= 1.024609339
+        least_ii [1.023949156, 1.023949174] IU~vv~}~w next >= 1.024488889
+
+SUMMARY
+
+The numbers of graphs agree with the known numbers of connected graphs (OEIS A001349): 2, 6, 21, 112, 853, 11117, 261080, 11716571.
+not_proved_i = not_proved_ii = 0 in every part, and K_N occurs exactly once for every N.
+
+The graph with the smallest ratio among all connected graphs with N vertices except K_N.  It is unique in each case, because
+the upper bound of its ratio is smaller than the lower bounds for all other graphs.
+
+N =  3   ratio i   [1.749999999, 1.750000001]  the path; no other graph
+         ratio ii  [1.640624999, 1.640625001]  the path; no other graph
+N =  4   ratio i   [1.111111111, 1.111111112]  the cycle; all others >= 1.192550502
+         ratio ii  [1.111111111, 1.111111112]  the cycle; all others >= 1.174751238
+N =  5   ratio i   [1.076137760, 1.076137764]  K_5 minus two disjoint edges; all others >= 1.076454109
+         ratio ii  [1.070818221, 1.070818230]  K_5 minus an edge; all others >= 1.075162997
+N =  6   ratio i   [1.037688834, 1.037688838]  K_6 minus an edge; all others >= 1.039393937
+         ratio ii  [1.035308812, 1.035308820]  K_6 minus an edge; all others >= 1.039393935
+N =  7   ratio i   [1.021232907, 1.021232914]  K_7 minus an edge; all others >= 1.029806526
+         ratio ii  [1.020048178, 1.020048191]  K_7 minus an edge; all others >= 1.029230641
+N =  8   ratio i   [1.013104380, 1.013104388]  K_8 minus an edge; all others >= 1.019906430
+         ratio ii  [1.012446944, 1.012446959]  K_8 minus an edge; all others >= 1.019404695
+N =  9   ratio i   [1.008642374, 1.008642381]  K_9 minus an edge; all others >= 1.013826167
+         ratio ii  [1.008247908, 1.008247922]  K_9 minus an edge; all others >= 1.013444859
+N = 10   ratio i   [1.005994374, 1.005994382]  K_10 minus an edge; all others >= 1.009933398
+         ratio ii  [1.005743249, 1.005743264]  K_10 minus an edge; all others >= 1.009662745

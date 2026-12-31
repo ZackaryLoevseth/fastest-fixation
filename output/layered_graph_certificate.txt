@@ -1,0 +1,122 @@
+Output of layered_graph_certificate.py (23 December 2026).  All bounds are rounded outwards.
+
+$ python3 layered_graph_certificate.py 1,4,7,15,32 1 1001/1000 1005/1000 101/100
+G(1,4,7,15,32) N=59 r=1 states=42240: certified
+   T_con <= 3258.119609   K_N >= 3364.000000   ratio <= 0.968526   G is faster
+   T_eq  <= 3358.985637   K_N >= 3364.000000   ratio <= 0.998510   G is faster
+   T_unc <= 266.967752   K_N >= 269.482766   ratio <= 0.990668   G is faster
+   conditional time from a vertex of layer 1 (1 vertices): [3011.285123, 3011.285769]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [3092.229175, 3092.229989]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [3207.156769, 3207.157897]   faster than K_N
+   conditional time from a vertex of layer 4 (15 vertices): [3369.360081, 3369.361727]   slower than K_N
+   conditional time from a vertex of layer 5 (32 vertices): [3431.542384, 3431.544240]   slower than K_N
+G(1,4,7,15,32) N=59 r=1001/1000 states=42240: certified
+   T_con <= 3257.226520   K_N >= 3363.835062   ratio <= 0.968308   G is faster
+   T_eq  <= 3357.827222   K_N >= 3363.835062   ratio <= 0.998214   G is faster
+   T_unc <= 268.197805   K_N >= 270.950752   ratio <= 0.989840   G is faster
+   conditional time from a vertex of layer 1 (1 vertices): [3008.769227, 3008.769864]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [3090.327906, 3090.328708]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [3205.919877, 3205.920987]   faster than K_N
+   conditional time from a vertex of layer 4 (15 vertices): [3368.384868, 3368.386482]   slower than K_N
+   conditional time from a vertex of layer 5 (32 vertices): [3430.450596, 3430.452415]   slower than K_N
+G(1,4,7,15,32) N=59 r=201/200 states=42240: certified
+   T_con <= 3252.700648   K_N >= 3359.900924   ratio <= 0.968095   G is faster
+   T_eq  <= 3352.193606   K_N >= 3359.900924   ratio <= 0.997707   G is faster
+   T_unc <= 273.144370   K_N >= 276.784014   ratio <= 0.986851   G is faster
+   conditional time from a vertex of layer 1 (1 vertices): [2997.801786, 2997.802390]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [3081.827227, 3081.827986]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [3200.044572, 3200.045614]   faster than K_N
+   conditional time from a vertex of layer 4 (15 vertices): [3363.474689, 3363.476187]   slower than K_N
+   conditional time from a vertex of layer 5 (32 vertices): [3425.056017, 3425.057697]   slower than K_N
+G(1,4,7,15,32) N=59 r=101/100 states=42240: certified
+   T_con <= 3244.930607   K_N >= 3347.782430   ratio <= 0.969278   G is faster
+   T_eq  <= 3342.937922   K_N >= 3347.782430   ratio <= 0.998553   G is faster
+   T_unc <= 279.376667   K_N >= 283.954915   ratio <= 0.983877   G is faster
+   conditional time from a vertex of layer 1 (1 vertices): [2982.117819, 2982.118386]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [3069.235794, 3069.236502]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [3190.650747, 3190.651712]   faster than K_N
+   conditional time from a vertex of layer 4 (15 vertices): [3355.099662, 3355.101030]   slower than K_N
+   conditional time from a vertex of layer 5 (32 vertices): [3416.035835, 3416.037361]   slower than K_N
+
+$ python3 layered_graph_certificate.py 1,4,7,15,32 102/100 103/100 105/100 107/100
+G(1,4,7,15,32) N=59 r=51/50 states=42240: certified
+   T_con <= 3222.567902   K_N >= 3301.246683   ratio <= 0.976167   G is faster
+   T_eq  <= 3317.293942   K_N >= 3301.246683   ratio <= 1.004861   no conclusion
+   T_unc <= 291.937040   K_N >= 297.701818   ratio <= 0.980636   G is faster
+   conditional time from a vertex of layer 1 (1 vertices): [2944.551620, 2944.552121]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [3037.822009, 3037.822631]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [3165.279611, 3165.280444]   faster than K_N
+   conditional time from a vertex of layer 4 (15 vertices): [3331.122919, 3331.124071]   slower than K_N
+   conditional time from a vertex of layer 5 (32 vertices): [3390.644845, 3390.646117]   slower than K_N
+G(1,4,7,15,32) N=59 r=103/100 states=42240: certified
+   T_con <= 3191.531551   K_N >= 3229.259091   ratio <= 0.988317   G is faster
+   T_eq  <= 3282.618579   K_N >= 3229.259091   ratio <= 1.016524   no conclusion
+   T_unc <= 304.500006   K_N >= 310.386054   ratio <= 0.981037   G is faster
+   conditional time from a vertex of layer 1 (1 vertices): [2899.417572, 2899.418018]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [2998.682679, 2998.683228]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [3131.596555, 3131.597281]   faster than K_N
+   conditional time from a vertex of layer 4 (15 vertices): [3297.965801, 3297.966781]   slower than K_N
+   conditional time from a vertex of layer 5 (32 vertices): [3355.925881, 3355.926954]   slower than K_N
+G(1,4,7,15,32) N=59 r=21/20 states=42240: certified
+   T_con <= 3105.863244   K_N >= 3034.015833   ratio <= 1.023681   no conclusion
+   T_eq  <= 3188.910445   K_N >= 3034.015833   ratio <= 1.051053   no conclusion
+   T_unc <= 329.022347   K_N >= 331.860123   ratio <= 0.991449   G is faster
+   conditional time from a vertex of layer 1 (1 vertices): [2789.976668, 2789.977027]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [2900.224469, 2900.224906]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [3041.852823, 3041.853386]   slower than K_N
+   conditional time from a vertex of layer 4 (15 vertices): [3206.765038, 3206.765768]   slower than K_N
+   conditional time from a vertex of layer 5 (32 vertices): [3261.261068, 3261.261856]   slower than K_N
+G(1,4,7,15,32) N=59 r=107/100 states=42240: certified
+   T_con <= 2993.932422   K_N >= 2809.763626   ratio <= 1.065547   no conclusion
+   T_eq  <= 3068.471361   K_N >= 2809.763626   ratio <= 1.092075   no conclusion
+   T_unc <= 351.807457   K_N >= 348.088293   ratio <= 1.010685   no conclusion
+   conditional time from a vertex of layer 1 (1 vertices): [2661.345533, 2661.345827]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [2780.495741, 2780.496097]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [2927.519036, 2927.519484]   slower than K_N
+   conditional time from a vertex of layer 4 (15 vertices): [3088.069016, 3088.069579]   slower than K_N
+   conditional time from a vertex of layer 5 (32 vertices): [3138.836899, 3138.837500]   slower than K_N
+
+$ python3 layered_graph_certificate.py 1,4,7,12,27 1
+G(1,4,7,12,27) N=51 r=1 states=29120: certified
+   T_con <= 2493.730349   K_N >= 2500.000000   ratio <= 0.997493   G is faster
+   T_eq  <= 2562.932952   K_N >= 2500.000000   ratio <= 1.025174   no conclusion
+   T_unc <= 226.918949   K_N >= 224.960266   ratio <= 1.008707   no conclusion
+   conditional time from a vertex of layer 1 (1 vertices): [2320.605015, 2320.605403]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [2376.361392, 2376.361875]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [2451.769265, 2451.769900]   faster than K_N
+   conditional time from a vertex of layer 4 (12 vertices): [2569.256157, 2569.257068]   slower than K_N
+   conditional time from a vertex of layer 5 (27 vertices): [2625.556501, 2625.557539]   slower than K_N
+
+$ python3 layered_graph_certificate.py 1,4,7,14,29 1
+G(1,4,7,14,29) N=55 r=1 states=36000: certified
+   T_con <= 2865.045995   K_N >= 2916.000000   ratio <= 0.982527   G is faster
+   T_eq  <= 2947.254101   K_N >= 2916.000000   ratio <= 1.010719   no conclusion
+   T_unc <= 246.795317   K_N >= 247.073241   ratio <= 0.998876   G is faster
+   conditional time from a vertex of layer 1 (1 vertices): [2656.940104, 2656.940609]   faster than K_N
+   conditional time from a vertex of layer 2 (4 vertices): [2726.250316, 2726.250951]   faster than K_N
+   conditional time from a vertex of layer 3 (7 vertices): [2822.135050, 2822.135913]   faster than K_N
+   conditional time from a vertex of layer 4 (14 vertices): [2957.429986, 2957.431221]   slower than K_N
+   conditional time from a vertex of layer 5 (29 vertices): [3013.034562, 3013.035954]   slower than K_N
+
+$ python3 layered_graph_certificate.py 20k,10k,130 1 10001/10000 1005/1000
+G(20k,10k,130) N=160 r=1 states=30261: certified
+   T_con <= 24504.695776   K_N >= 25281.000000   ratio <= 0.969293   G is faster
+   T_eq  <= 25074.496767   K_N >= 25281.000000   ratio <= 0.991832   G is faster
+   T_unc <= 897.834015   K_N >= 898.232534   ratio <= 0.999557   G is faster
+   conditional time from a vertex of layer 1 (20 vertices): [23302.960473, 23303.013999]   faster than K_N
+   conditional time from a vertex of layer 2 (10 vertices): [24509.382921, 24509.476348]   faster than K_N
+   conditional time from a vertex of layer 3 (130 vertices): [25390.379338, 25390.495687]   slower than K_N
+G(20k,10k,130) N=160 r=10001/10000 states=30261: certified
+   T_con <= 24503.531734   K_N >= 25280.909580   ratio <= 0.969251   G is faster
+   T_eq  <= 25072.864780   K_N >= 25280.909580   ratio <= 0.991771   G is faster
+   T_unc <= 898.852446   K_N >= 899.422438   ratio <= 0.999367   G is faster
+   conditional time from a vertex of layer 1 (20 vertices): [23300.471787, 23300.525086]   faster than K_N
+   conditional time from a vertex of layer 2 (10 vertices): [24508.176114, 24508.269073]   faster than K_N
+   conditional time from a vertex of layer 3 (130 vertices): [25388.847172, 25388.962864]   slower than K_N
+G(20k,10k,130) N=160 r=201/200 states=30261: certified
+   T_con <= 24360.556984   K_N >= 25059.344029   ratio <= 0.972115   G is faster
+   T_eq  <= 24905.265990   K_N >= 25059.344029   ratio <= 0.993852   G is faster
+   T_unc <= 949.389859   K_N >= 956.893265   ratio <= 0.992159   G is faster
+   conditional time from a vertex of layer 1 (20 vertices): [23096.891792, 23096.935441]   faster than K_N
+   conditional time from a vertex of layer 2 (10 vertices): [24363.113001, 24363.186156]   faster than K_N
+   conditional time from a vertex of layer 3 (130 vertices): [25225.080408, 25225.169139]   slower than K_N

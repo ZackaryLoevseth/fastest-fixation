@@ -1,0 +1,31 @@
+Output of update_rules_all_graphs.cpp
+
+N 3 graphs 2 equal_times 1 dB_slower_than_Bd 0
+N 4 graphs 6 equal_times 2 dB_slower_than_Bd 0
+N 5 graphs 21 equal_times 2 dB_slower_than_Bd 0
+N 6 graphs 112 equal_times 5 dB_slower_than_Bd 0
+N 7 graphs 853 equal_times 4 dB_slower_than_Bd 0
+N 8 graphs 11117 equal_times 17 dB_slower_than_Bd 0
+
+N = 9, in four parts (geng -cq 9 0/4, ..., 3/4)
+
+N 9 graphs 65533 equal_times 3 dB_slower_than_Bd 1
+   dB/Bd 1.000062906  HCOcbQU
+N 9 graphs 47296 equal_times 11 dB_slower_than_Bd 0
+N 9 graphs 94487 equal_times 2 dB_slower_than_Bd 1
+   dB/Bd 1.017514174  HCQbQqc
+N 9 graphs 53764 equal_times 6 dB_slower_than_Bd 2
+   dB/Bd 1.045933622  HCQQThi
+   dB/Bd 1.008545436  HCQQT`i
+
+
+Output of update_rules_certificate.py
+
+HCQQThi edges 0-3 1-4 0-5 3-5 1-6 4-6 0-7 2-7 3-7 5-7 1-8 2-8 4-8 6-8
+   Bd in [170.21638592, 170.21638592]   dB in [178.03504112, 178.03504112]   dB > Bd proved: True
+HCQbQqc edges 0-3 1-4 0-5 2-5 1-6 2-6 4-6 1-7 3-7 4-7 0-8 2-8 5-8
+   Bd in [101.36370606, 101.36370606]   dB in [103.13900767, 103.13900767]   dB > Bd proved: True
+HCQQT`i edges 0-3 1-4 0-5 3-5 1-6 4-6 0-7 2-7 3-7 1-8 2-8 4-8 6-8
+   Bd in [173.95837528, 173.95837529]   dB in [175.44492536, 175.44492536]   dB > Bd proved: True
+HCOcbQU edges 0-3 1-4 2-5 0-6 3-6 1-7 2-7 4-7 0-8 3-8 5-8 6-8
+   Bd in [186.94839975, 186.94839975]   dB in [186.96015993, 186.96015993]   dB > Bd proved: True

@@ -1,0 +1,10 @@
+$ python3 layered_graph_numeric.py
+G(1, 4, 7, 15, 32) r = 1.01: states 42240, fixation 0.020894 (K_N 0.022297), 1 s
+   T_unc 279.376666   K_N 283.954916   quotient 0.983877   relative error of T_unc at most 6.8e-12
+   T_con 3244.93005   K_N 3347.78243   quotient 0.969277   T_eq 3342.93725   absolute errors of h, t at most 4.4e-12, 7.3e-09
+G(3, 9, 11, 34, 63) r = 1.05: states 1075200, fixation 0.035970 (K_N 0.047756), 51 s
+   T_unc 818.598880   K_N 860.201826   quotient 0.951636   relative error of T_unc at most 1.1e-10
+   T_con 10634.11967   K_N 10310.91632   quotient 1.031346   T_eq 10896.66702   absolute errors of h, t at most 2.0e-11, 1.7e-07
+G(3, 9, 11, 34, 63) r = 1.07: states 1075200, fixation 0.051873 (K_N 0.065440), 49 s
+   T_unc 890.496592   K_N 894.078596   quotient 0.995994   relative error of T_unc at most 3.5e-10
+   T_con 9712.92914   K_N 8777.26112   quotient 1.106601   T_eq 9928.56495   absolute errors of h, t at most 1.1e-10, 1.5e-07

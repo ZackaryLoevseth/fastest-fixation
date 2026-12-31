@@ -1,0 +1,62 @@
+2    Lemma 2.1 and the drifts in Lemma 2.2 at 48000 states of 1500 random graphs, exact
+2    the full chain on 4000 random graphs: (2.1) to (2.3), Lemma 2.2, Theorem 1.6; at r = 1 (768 graphs) also Lemma 2.3 and (2.4)
+2    at r = 1: smallest T_con/(N^2 rho') = 1.333333 (Proposition 1.7: at least 1), smallest T_con/(2N(N-1) rho') = 1.000000 (Conjecture 1.8: at least 1)
+4.1  block chain of H_N: 3189 values of N up to 2^59; smallest bound/hitting time 3.31
+4.2  two stationary walks on 60 graphs: bound - probability >= 1.4e-02;  D(f)*(y2-y1)^2 / ((4/e^2) B(y1)) <= 0.763 on 300 graphs
+4.3  Stage 1 on 301 pairs (k, L), exact: smallest (-Lh)/(lambda h) = 39.62
+4.3  Stage 2, k=1, L=24: max sqrt(t) p(t) = 1.69 (bound 10), largest hitting time / bound = 0.041
+4.3  Stage 2, k=2, L=30: max sqrt(t) p(t) = 1.64 (bound 10), largest hitting time / bound = 0.055
+4.3  Stage 2, k=3, L=40: max sqrt(t) p(t) = 1.64 (bound 10), largest hitting time / bound = 0.063
+5    (5.2) at 77472 states of 400 small graphs with a root: largest (drift + r_0)/r_0 = -1.937 (must be <= 0); (5.1) is at least 47.2 times the exact absorption time
+5    the graph: 6 small ones built and counted; conditions (i), (ii) and the sums exactly for 64 pairs (r_0, N) with r_0 = 1, 2, 3, 5: largest (L_r h + kappa h)/(kappa h) = -0.375 (must be <= 0)
+6    Lemma 6.1 exactly for 27 choices of (q, A, s, L), clones included: (a) -0.004, (b) -1.062 (relative to kappa h and (s/8)h; must be <= 0 and <= -1); all sets in the 3x3 and 4x4 rook graphs satisfy (6.1)
+7    181 values of r from 1.001 to 1000; smallest slack of every inequality (scaled) and where:
+       r(1-a)<=1/4                          -7.77e-16   r = 15
+       sqrt b<=1/8                           0   r = 1.276
+       p(1+b)<=s/(12(r+1))                   6.2e-05   r = 1000
+       s/(12(r+1))<=s/24,1/12                2.08e-08   r = 1.001
+       rp<=s/4                               0.189   r = 3.5
+       q>0.916                               0.038   r = 4
+       1<omega<=8/7                          6.25e-05   r = 1.001
+       degrees: (nu+gam p)lnB/s<=1/3         0.00159   r = 333.7
+       horn (7.8)                            0.0495   r = 5
+       sink factor < -1                      36.9   r = 3.5
+       lambda<=s+nu mu+rp mu^2               2.14e-11   r = 1000
+       exponent of Lemma 7.4                -7.86e-12   r = 905
+       chain layer alone >= 0.6su            0   r = 1.001
+       filling outwards >= pr/8              0.125   r = 1.001
+         at 1/4: >=0.17s>=3pr/16             0.0173   r = 3
+       residents fall: s y(1-y)>=0.18s       0.0024   r = 1.001
+         minus pb r, slope 0.05s             0.129   r = 3.5
+       front in the chain <= -0.7rp          0.05   r = 1.001
+         at 1/4 <= -0.18s                    0.00706   r = 1.276
+       front in the horn <= -0.117s          0.000192   r = 1.001
+       front in the sink <= -3Bs/16         -6.86e-15   r = 1.002
+       all <= -rp/4                          0.5   r = 1.001
+       q+2p sqrt b<=1                        1.69e-05   r = 1.001
+       (7.13) C0 gam p<1/100                 0.00587   r = 1.276
+       (7.13) eta_2<=1/12                    0.0792   r = 1.276
+       (7.16) kappa(1-eps)nu>2rp             0.047   r = 2.75
+       (7.16) s eta_2<2rp                    1.88   r = 1.001
+       first exponent                        0   r = 91.2
+       second exponent <= -p/2               0.125   r = 1000
+       t_f                                   1   r = 1.001
+       saving: r C* eps<=s d1/2             -8.57e-17   r = 1.154
+       0.75q>=0.68                           0.0355   r = 4
+       p(1+b)k<=(s/16)0.68k                  2.53e-05   r = 1.001
+       filling inwards                       0.125   r = 1.001
+         at 1/4: >=0.16s                     0.015   r = 3
+       omega theta<4/7                       0.072   r = 1.001
+       edge balance                          1e-09   r = 13.75
+       temperatures                          1e-09   r = 1.001
+       Step 4: moving layer                  0.5   r = 1.001
+       Step 4: passed layers                 0.117   r = 1.001
+       Step 4: layers behind                 1e-07   r = 1.002
+       A Phi<=-(s-eps/2)Phi                 -3.51e-14   r = 1.001
+       A Psi<=-(s+0.76p)Psi                  0.00562   r = 1.276
+       Lemma 7.4: L_r h<=lambda h            1e-09   r = 607.2
+       r = 1.1: B = 160, p = 1/320, gamma = 0.0014, delta_1 = 3.14e-09, epsilon = 2.98e-12, c(r) = 3.7e-11
+       r = 1.5: B = 64, p = 1/63, gamma = 0.0019, delta_1 = 4.45e-09, epsilon = 4.64e-11, c(r) = 2.2e-10
+       r = 2: B = 64, p = 1/38, gamma = 0.0021, delta_1 = 3.41e-09, epsilon = 7.11e-11, c(r) = 2.8e-10
+       r = 3: B = 64, p = 1/25, gamma = 0.0024, delta_1 = 2.27e-09, epsilon = 7.55e-11, c(r) = 2.8e-10
+violated inequalities: 0

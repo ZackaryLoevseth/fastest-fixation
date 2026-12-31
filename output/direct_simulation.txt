@@ -1,0 +1,76 @@
+Output of direct_simulation.cpp, added up by direct_simulation_summary.py.  Recorded 23 December 2026.
+The edge lists are those of make_edges.py; for H127 and H1023 the runs used the same edges in another order.  +- is one
+standard error.  Every seed is one call of     direct_simulation EDGES r RUNS SEED [mt]
+
+G59, r = 1, generator PCG64, 40000000 runs for each of the seeds 101 102 103 104
+160000000 runs, 2710873 fixations
+    T_con   3258.963 +- 1.065    (runs that end with fixation)
+    T_eq    3359.284 +- 1.272    (mean over the starting vertices of the conditional time)
+    T_unc    266.908 +- 0.056    (all runs)
+    certified: T_con <= 3258.1197, T_eq <= 3358.9857, T_unc <= 266.9678 (Table 3)
+
+G59, r = 1, generator mt19937_64, 8000000 runs for each of the seeds 171
+8000000 runs, 135931 fixations
+    T_con   3263.157 +- 4.770    (runs that end with fixation)
+    T_eq    3364.365 +- 5.712    (mean over the starting vertices of the conditional time)
+    T_unc    267.337 +- 0.252    (all runs)
+
+K59, r = 1, generator PCG64, 40000000 runs for each of the seeds 111 112 113 114
+160000000 runs, 2712774 fixations
+    T_con   3363.079 +- 1.118    (runs that end with fixation)
+    T_eq    3363.080 +- 1.118    (mean over the starting vertices of the conditional time)
+    T_unc    269.514 +- 0.058    (all runs)
+    exact: T_con = T_eq = 3364, T_unc = 269.4828
+
+K59, r = 1, generator mt19937_64, 8000000 runs for each of the seeds 173
+8000000 runs, 136465 fixations
+    T_con   3370.832 +- 5.000    (runs that end with fixation)
+    T_eq    3370.875 +- 5.001    (mean over the starting vertices of the conditional time)
+    T_unc    269.570 +- 0.260    (all runs)
+
+G59, r = 1.01, generator PCG64, 20000000 runs for each of the seeds 121 122 123 124
+80000000 runs, 1670361 fixations
+    T_con   3245.163 +- 1.351    (runs that end with fixation)
+    T_eq    3343.790 +- 1.594    (mean over the starting vertices of the conditional time)
+    T_unc    279.250 +- 0.083    (all runs)
+    certified: T_con <= 3244.9307, T_eq <= 3342.9380, T_unc <= 279.3767 (Table 3)
+
+G59, r = 1.01, generator mt19937_64, 5000000 runs for each of the seeds 172
+5000000 runs, 104769 fixations
+    T_con   3232.027 +- 5.411    (runs that end with fixation)
+    T_eq    3331.718 +- 6.366    (mean over the starting vertices of the conditional time)
+    T_unc    279.383 +- 0.333    (all runs)
+
+K59, r = 1.01, generator PCG64, 20000000 runs for each of the seeds 131 132 133 134
+80000000 runs, 1782512 fixations
+    T_con   3348.977 +- 1.369    (runs that end with fixation)
+    T_eq    3348.972 +- 1.369    (mean over the starting vertices of the conditional time)
+    T_unc    284.024 +- 0.087    (all runs)
+    exact: T_con = T_eq = 3347.782, T_unc = 283.955
+
+K59, r = 1.01, generator mt19937_64, 5000000 runs for each of the seeds 174
+5000000 runs, 111626 fixations
+    T_con   3348.976 +- 5.463    (runs that end with fixation)
+    T_eq    3348.924 +- 5.464    (mean over the starting vertices of the conditional time)
+    T_unc    284.270 +- 0.347    (all runs)
+
+WP160, r = 1, generator PCG64, 10000000 runs for each of the seeds 141 142 143 144
+40000000 runs, 250043 fixations
+    T_con  24498.840 +- 26.166    (runs that end with fixation)
+    T_eq   25085.682 +- 30.357    (mean over the starting vertices of the conditional time)
+    T_unc    897.332 +- 0.535    (all runs)
+    exact values for K_160: T_con = T_eq = 25281, T_unc = 898.23
+
+H127, r = 1, generator PCG64, 12000000 runs for each of the seeds 151 152 153 154
+48000000 runs, 377998 fixations
+    T_con  15450.453 +- 13.199    (runs that end with fixation)
+    T_eq   16464.436 +- 18.214    (mean over the starting vertices of the conditional time)
+    T_unc    686.050 +- 0.343    (all runs)
+    exact values for K_127: T_con = T_eq = 15876, T_unc = 682.60
+
+H1023, r = 1, generator PCG64, 1500000 runs for each of the seeds 161 162 163 164
+6000000 runs, 5727 fixations
+    T_con 439646.488 +- 2697.768    (runs that end with fixation)
+    T_eq  not estimated: 112 starting vertices have no run that ends with fixation
+    T_unc   5634.387 +- 10.905    (all runs)
+    exact values for K_1023: T_con = T_eq = 1044484, T_unc = 7672.38
